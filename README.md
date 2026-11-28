@@ -1,11 +1,64 @@
-# OPlus oplusSensor AIDL HAL
+# OplusSensorFeature
 
-Standalone implementation of `vendor.oplus.hardware.oplusSensor.ISensorFeature` (v1) for AArch64 Android. Built from the reconstructed source with local implementations of the `libhwm` entry points, so no OPlus libraries are required; the binary links only to system libs.
+A standalone C++ implementation of the OPlus sensor-feature AIDL HAL service.
 
-Build:
+## What it does
 
-```sh
-./standalone/build.sh
+Functionally, sensor-feature is the calibration and raw-data surface for the
+platform sensors. The framework asks it for per-sensor calibration data, sensor
+configuration and raw samples, and uses it to run factory calibration and to
+read or write sensor nodes.
+
+`OplusSensorFeature` registers
+`vendor.oplus.hardware.oplusSensor.ISensorFeature` (version 1) with the Android
+service manager and serves its nine methods plus the reserved
+`getInterfaceVersion` and `getInterfaceHash` transactions. Node-backed reads
+and writes are resolved against files present on the target kernel; the
+factory-calibration entry points normally found in `libhwm-oplus.so` are
+implemented locally, so no OPlus libraries are required.
+
+The binder transport uses the NDK C API. The service links only to
+`libbinder_ndk`, `liblog`, `libm`, `libdl`, `libc` and `libc++`; it does not
+shadow platform libraries.
+
+## Layout
+
+- `aidl/` — the interface definition. Method order defines transaction codes
+  and is load-bearing.
+- `include/`, `src/` — the reconstructed `SensorFeature`, JSON parser and
+  service entry point.
+- `standalone/` — `build.sh` builds the service without an AOSP tree;
+  `hwm_local.cpp` supplies the calibration entry points; `dist/` receives the
+  stripped AArch64 binary.
+
+## Requirements
+
+- An Android NDK providing `aarch64-linux-android34-clang` and `llvm-strip`.
+  Set `NDK` to the NDK root.
+- AIDL 34.0.0 (`AIDL`) and AOSP platform binder headers (`BINDER_HEADERS`).
+- A platform `libbinder_ndk.so` exporting `AServiceManager_addService` and the
+  `ABinderProcess_*` entry points (`LIBBINDER_NDK`).
+
+## Prebuilt
+
+[Get Prebuilt](https://github.com/Xia-s-Projekt/oplus-sensorfeature-hal/releases/latest) — AArch64 ODM archive containing the service under `odm/bin/hw/`, its init rc under `odm/etc/init/`, and the VINTF manifest under `odm/etc/vintf/manifest/`.
+
+## Build
+
+```bash
+NDK=/path/to/android-ndk \
+AIDL=/path/to/build-tools/34.0.0/aidl \
+BINDER_HEADERS=/path/to/include_platform \
+LIBBINDER_NDK=/path/to/platform/libbinder_ndk.so \
+  standalone/build.sh
 ```
 
-The built service is staged at `standalone/dist/vendor-oplus-hardware-oplusSensor-V1-service`.
+The stripped release binary is written to
+`standalone/dist/vendor-oplus-hardware-oplusSensor-V1-service`.
+
+## Staging
+
+Copy the built service to
+`vendor/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service` in an unpacked
+vendor tree. The init rc and VINTF manifest that reference that path are
+supplied by the target platform.
