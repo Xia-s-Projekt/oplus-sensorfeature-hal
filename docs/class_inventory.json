@@ -1,0 +1,180 @@
+{
+  "artifact": {
+    "path": "oos15_old/erofs/odm/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service",
+    "sha256": "9ddd871e1397750740762be389f78b555fc02262cbe281c7759aa0447980d2c9",
+    "arch": "arm64",
+    "original_source_path": "vendor/oplus/sensor/odm_share/eng_aidl/service.cpp",
+    "interface": "vendor.oplus.hardware.oplusSensor.ISensorFeature/default",
+    "hidl_stub_interface": "vendor.oplus.hardware.oplusSensor@1.0::ISensorFeature"
+  },
+  "classes": [
+    {
+      "name": "aidl::vendor::oplus::hardware::oplusSensor::SensorFeature",
+      "methods": [
+        {
+          "sig": "ndk::ScopedAStatus setPhoneMode(uint8_t, uint8_t, int32_t*)",
+          "address": "0x11cb68",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature12setPhoneModeEaaPi",
+          "pseudocode": "docs/pseudocode/0x11cb68_aidl__vendor__oplus__hardware__oplusSensor__SensorFeature__setPhoneMode.c"
+        },
+        {
+          "sig": "ndk::ScopedAStatus calibrateSensor(int32_t, int32_t, bool*)",
+          "address": "0x11d10c",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature15calibrateSensorEiiPb",
+          "pseudocode": "docs/pseudocode/0x11d10c_aidl__vendor__oplus__hardware__oplusSensor__SensorFeature__calibrateSensor.c"
+        },
+        {
+          "sig": "ndk::ScopedAStatus getSensorConfig(std::string*)",
+          "address": "0x11db84",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature14getSensorConfigEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE",
+          "pseudocode": "docs/pseudocode/0x11db84_aidl__vendor__oplus__hardware__oplusSensor__SensorFeature__getSensorConfig.c"
+        },
+        {
+          "sig": "ndk::ScopedAStatus getSensorRawData(int32_t, float*)",
+          "address": "0x11d998",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature16getSensorRawDataEiPf"
+        },
+        {
+          "sig": "ndk::ScopedAStatus saveCalibrationData(int32_t, int32_t, const std::vector<int32_t>&, int32_t*)",
+          "address": "0x11e098",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature19saveCalibrationDataEiiRKNSt3__16vectorIhNS5_9allocatorIhEEEEPi"
+        },
+        {
+          "sig": "ndk::ScopedAStatus sensorReadNodeFile(const std::string&, const std::string&, int32_t, bool*, std::string*)",
+          "address": "0x11cf00",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature17sensorReadNodeFileERKNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEEiPSB_"
+        },
+        {
+          "sig": "ndk::ScopedAStatus sensorWriteNodeFile(const std::string&, const std::string&, const std::string&, int32_t*)",
+          "address": "0x11ccf4",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature17sensorWriteNodeFileERKNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEESD_Pi",
+          "pseudocode": "docs/pseudocode/0x11ccf4_aidl__vendor__oplus__hardware__oplusSensor__SensorFeature__sensorWriteNodeFile.c"
+        },
+        {
+          "sig": "ndk::ScopedAStatus getSensorCalibrationData(int32_t, std::string*)",
+          "address": "0x11d4c0",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature24getSensorCalibrationDataEiPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE",
+          "pseudocode": "docs/pseudocode/0x11d4c0_aidl__vendor__oplus__hardware__oplusSensor__SensorFeature__getSensorCalibrationData.c"
+        },
+        {
+          "sig": "ndk::ScopedAStatus sensorRawDataEnableDisable(int32_t, int32_t, bool*)",
+          "address": "0x11d7e8",
+          "mangled": "_ZN4aidl6vendor5oplus8hardware11oplusSensor14SensorFeature26sensorRawDataEnableDisableEiiPb"
+        }
+      ]
+    },
+    {
+      "name": "aidl::vendor::oplus::hardware::oplusSensor",
+      "free_functions": [
+        {
+          "sig": "void getProximitySensorCalibrationData(char*)",
+          "address": "0x114b34",
+          "pseudocode": "docs/pseudocode/0x114b34_aidl__vendor__oplus__hardware__oplusSensor__getProximitySensorCalibrationData.c",
+          "emits_json_keys": [
+            "ps0_offset",
+            "ps0_value",
+            "ps0_distance_value",
+            "ps0_distance_delta",
+            "ps0_offset_lp",
+            "ps0_distance_1cm_delta",
+            "ps1_offset",
+            "ps1_value",
+            "ps1_distance_value",
+            "ps1_distance_delta"
+          ]
+        },
+        {
+          "sig": "void getFakeProximitySensorCaliData(char*)",
+          "address": "0x114f3c",
+          "pseudocode": "docs/pseudocode/0x114f3c_aidl__vendor__oplus__hardware__oplusSensor__getFakeProximitySensorCaliData.c",
+          "emits_json_keys": [
+            "offset_1",
+            "offset_2",
+            "threshold_1",
+            "threshold_2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "address": "0x12030c",
+      "pseudocode": "docs/pseudocode/0x12030c_main.c",
+      "behaviour": [
+        "ABinderProcess_setThreadPoolMaxThreadCount(0)",
+        "construct SensorFeature",
+        "AServiceManager_addService(descriptor + \"/default\")",
+        "abort if status != STATUS_OK",
+        "ABinderProcess_joinThreadPool()",
+        "log 'service oplus sensor feature started!'"
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "lib": "libhwm-oplus.so",
+      "provides": [
+        "ps_get_factory_cali_data",
+        "ps_start_factory_calibration",
+        "rear_ps_start_factory_calibration",
+        "gsensor_get_factory_cali_data",
+        "gsensor_start_factory_calibration",
+        "sub_gsensor_get_factory_cali_data",
+        "sub_gsensor_start_factory_calibration",
+        "gyro_get_factory_cali_data",
+        "gyro_start_factory_calibration",
+        "sub_gyro_get_factory_cali_data",
+        "sub_gyro_start_factory_calibration",
+        "als_get_factory_cali_data",
+        "als_start_factory_calibration",
+        "rear_als_get_factory_cali_data",
+        "rear_als_start_factory_calibration",
+        "cct_get_factory_cali_data",
+        "cct_start_factory_calibration",
+        "rear_cct_get_factory_cali_data",
+        "rear_cct_start_factory_calibration",
+        "spectrum_get_factory_cali_data",
+        "rear_spectrum_start_factory_calibration",
+        "pwm_rgb_get_factory_gain_cali_data",
+        "pwm_rgb_start_factory_calibration",
+        "sar_do_calibration",
+        "sars_do_calibration",
+        "fold_hall_get_factory_cali_data",
+        "fold_hall_start_factory_calibration",
+        "holster_hall_get_factory_cali_data",
+        "holster_hall_start_factory_calibration",
+        "msensor_start_factory_calibration",
+        "step_counter_start_factory_calibration",
+        "sensor_control_create",
+        "sensor_control_destroy",
+        "sensor_control_enable_raw_data",
+        "sensor_get_raw_data"
+      ],
+      "present_in_port": true,
+      "note": "The port's vendor/lib64/libhwm-oplus.so (md5 1d038771827d6a5ec93e2d995eb68887) defines the same entry points as the donor's odm/lib64/libhwm-oplus.so (md5 f9b894075d9f41a0e18b1dfaf3d435e8)."
+    },
+    {
+      "lib": "libhfmanagerwrapper.so",
+      "provides": [
+        "HfManagerRemoveGyroBias"
+      ],
+      "present_in_port": false,
+      "note": "The port's vendor/lib64/libhfmanagerwrapper.so exports 18 functions and does not define HfManagerRemoveGyroBias; the donor's does. This is the symbol that blocks linking the donor service binary on the port."
+    },
+    {
+      "lib": "libjsoncpp",
+      "provides": [
+        "Json::Value",
+        "Json::Reader",
+        "Json::StreamWriterBuilder"
+      ],
+      "present_in_port": true,
+      "note": "The donor statically links JsonCpp (Json::Reader, Json::Value, BuiltStyledStreamWriter)."
+    }
+  ],
+  "not_recovered": [
+    "The per-sensor calibration getter bodies other than the two proximity ones (getGsensorCalibrationData, getGyroscopeCalibrationData, ...) are not decompiled; the donor's dispatch table for them is recovered but their bodies are not.",
+    "The exact list of node names sensorWriteNodeFile() accepts is not recoverable from the binary; the reconstruction accepts the node names the donor's calibrateSensor() strings reveal.",
+    "saveCalibrationData()'s persistence path is not recoverable; the reconstruction returns failure."
+  ]
+}
