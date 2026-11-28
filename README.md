@@ -62,3 +62,15 @@ Copy the built service to
 `vendor/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service` in an unpacked
 vendor tree. The init rc and VINTF manifest that reference that path are
 supplied by the target platform.
+
+## Debug logging
+
+Verbose logging is off by default. All DEBUG/INFO/VERBOSE log calls are gated
+by `persist.sys.rianixia.debug`; the vendor alias
+`persist.vendor.rianixia.debug` takes precedence when set. `1` or `true`
+enables them, unset/`0`/`false` keeps logcat quiet:
+
+    adb shell setprop persist.sys.rianixia.debug 1
+
+Restart the service after changing the property. ERROR/WARN logs for genuine
+failures remain unconditional. AIDL methods are unchanged.

@@ -18,6 +18,7 @@
 #include <android/binder_status.h>
 #include <android/log.h>
 
+#include "debug_log.h"
 #include "oplusSensor/Json.h"
 #include <fcntl.h>
 #include <unistd.h>
@@ -31,6 +32,8 @@
 #define LOG_TAG "SensorFeature"
 #define ANDROID_LOG_INFO_ANDROID 6
 #define ANDROID_LOG_ERROR_ANDROID 7
+#define ALOGI(...) \
+    do { if (rianixia_debug::debug_enabled()) __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, __VA_ARGS__); } while (0)
 
 namespace aidl {
 namespace vendor {
@@ -106,7 +109,7 @@ std::string toJson(const oplusSensorJson::JsonValue& value) {
 // It logs the same three strings the donor logs.
 
 ndk::ScopedAStatus SensorFeature::getSensorConfig(std::string* _out) {
-    __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "%s try to open %s\n", "getSensorConfig",
+    ALOGI( "%s try to open %s\n", "getSensorConfig",
                         kSensorConfigPath);
 
     FILE* fp = fopen(kSensorConfigPath, "r");
@@ -132,7 +135,7 @@ ndk::ScopedAStatus SensorFeature::getSensorConfig(std::string* _out) {
     }
 
     const std::string config = toJson(root);
-    __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "%s sensorConfig = \n%s", "getSensorConfig",
+    ALOGI( "%s sensorConfig = \n%s", "getSensorConfig",
                         config.c_str());
     *_out = config;
     return ndk::ScopedAStatus::ok();
@@ -179,7 +182,7 @@ void SensorFeature::getFakeProximitySensorCaliData(std::string* out) {
 // getSensorCalibrationData() dispatches on the sensor type.
 // The donor's switch is recovered from docs/pseudocode/0x11d4c4_*.c.
 ndk::ScopedAStatus SensorFeature::getSensorCalibrationData(int32_t sensorType, std::string* _out) {
-    __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "%s getSensorCalibrationData sensor_type=%d\n",
+    ALOGI( "%s getSensorCalibrationData sensor_type=%d\n",
                         "getSensorCalibrationData", sensorType);
 
     std::string json;
@@ -293,7 +296,7 @@ ndk::ScopedAStatus SensorFeature::calibrateSensor(int32_t sensorType, int32_t mo
 
 // The donor's setPhoneMode() dumps sensor state through the kernel sysrq trigger.
 ndk::ScopedAStatus SensorFeature::setPhoneMode(int8_t type, int8_t on, int32_t* _out) {
-    __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "setPhoneMode: type=%d, on=%d", type, on);
+    ALOGI( "setPhoneMode: type=%d, on=%d", type, on);
 
     int fd = open(kSysrqTrigger, O_WRONLY);
     if (fd < 0) {
@@ -304,7 +307,7 @@ ndk::ScopedAStatus SensorFeature::setPhoneMode(int8_t type, int8_t on, int32_t* 
             *_out = -1;
             return ndk::ScopedAStatus::ok();
         }
-        __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "setPhoneMode: open qcom adsp dump node OK!");
+        ALOGI( "setPhoneMode: open qcom adsp dump node OK!");
     }
 
     const char cmd[] = "l";
@@ -312,7 +315,7 @@ ndk::ScopedAStatus SensorFeature::setPhoneMode(int8_t type, int8_t on, int32_t* 
     close(fd);
 
     if (written > 0) {
-        __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "setPhoneMode: write qcom adsp dump node!");
+        ALOGI( "setPhoneMode: write qcom adsp dump node!");
         *_out = 0;
     } else {
         *_out = -1;
@@ -323,7 +326,7 @@ ndk::ScopedAStatus SensorFeature::setPhoneMode(int8_t type, int8_t on, int32_t* 
 // The donor's sensorWriteNodeFile() writes one sensor node file.
 ndk::ScopedAStatus SensorFeature::sensorWriteNodeFile(const std::string& path, const std::string& name,
                                                      int32_t* _out) {
-    __android_log_print(ANDROID_LOG_INFO_ANDROID, LOG_TAG, "sensorWriteNodeFile filePath=%s ", path.c_str());
+    ALOGI( "sensorWriteNodeFile filePath=%s ", path.c_str());
 
     // The confirmed AIDL contract carries the path and the node name only; the payload
     // the donor wrote is not part of the interface, so the write is issued with an

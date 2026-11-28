@@ -26,6 +26,7 @@
 #endif
 
 #include "oplusSensor/SensorFeature.h"
+#include "debug_log.h"
 
 using aidl::vendor::oplus::hardware::oplusSensor::SensorFeature;
 
@@ -44,7 +45,9 @@ int main(int argc, char** argv) {
 
     ABinderProcess_joinThreadPool();
 
-    __android_log_print(ANDROID_LOG_INFO, "vendor.oplus.hardware.oplusSensor-V1-service",
-                        "service oplus sensor feature started!");
+    if (rianixia_debug::debug_enabled()) {
+        __android_log_print(ANDROID_LOG_INFO, "vendor.oplus.hardware.oplusSensor-V1-service",
+                            "service oplus sensor feature started!");
+    }
     return 0;
 }
